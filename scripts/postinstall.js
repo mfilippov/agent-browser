@@ -28,8 +28,6 @@ const projectRoot = join(__dirname, '..');
 const binDir = join(projectRoot, 'bin');
 
 const target = nativeTarget();
-// Windows ARM64 falls back to x64 binary (no native ARM64 build available).
-// x64 binaries run via Windows' built-in emulation on ARM64.
 const binaryName = target?.binaryName ?? `agent-browser-${platform()}-${arch()}`;
 const binaryPath = join(binDir, binaryName);
 
@@ -143,9 +141,6 @@ async function main() {
     }
 
     console.log(`Downloading native binary for ${platform()}-${arch()}...`);
-    if (platform() === 'win32' && arch() === 'arm64') {
-      console.log(`  Note: Using x64 binary on ARM64 Windows (runs via emulation)`);
-    }
     console.log(`URL: ${DOWNLOAD_URL}`);
 
     try {

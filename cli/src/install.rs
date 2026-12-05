@@ -164,7 +164,9 @@ fn platform_key_for(os: &str, arch: &str) -> Option<&'static str> {
         ("macos", "x86_64") => Some("mac-x64"),
         ("linux", "x86_64") => Some("linux64"),
         ("linux", "aarch64") => Some("linux-arm64"),
-        ("windows", "x86_64") => Some("win64"),
+        // Chrome for Testing does not publish a native win-arm64 build yet;
+        // win64 runs on Windows ARM64 via built-in x64 emulation.
+        ("windows", "x86_64" | "aarch64") => Some("win64"),
         _ => None,
     }
 }
@@ -1260,15 +1262,17 @@ mod tests {
         assert_eq!(platform_key_for("linux", "x86_64"), Some("linux64"));
         assert_eq!(platform_key_for("linux", "aarch64"), Some("linux-arm64"));
         assert_eq!(platform_key_for("windows", "x86_64"), Some("win64"));
+        assert_eq!(platform_key_for("windows", "aarch64"), Some("win64"));
         assert_eq!(platform_key_for("linux", "riscv64"), None);
     }
 
     #[test]
-    fn check_install_platform_allows_linux_arm64_and_rejects_unsupported() {
+    fn check_install_platform_allows_arm64_and_rejects_unsupported() {
         assert_eq!(
             check_install_platform("linux", "aarch64"),
             Ok("linux-arm64")
         );
+        assert_eq!(check_install_platform("windows", "aarch64"), Ok("win64"));
         assert!(check_install_platform("linux", "riscv64").is_err());
     }
 

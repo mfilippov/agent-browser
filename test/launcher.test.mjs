@@ -77,7 +77,7 @@ await import('./bin/agent-browser.js');
   });
 }
 
-test('Windows ARM64 launcher uses the published x64 executable', async (t) => {
+test('Windows ARM64 launcher falls back to an existing x64 executable', async (t) => {
   const args = ['open', 'https://example.com'];
   const result = await runLauncher(t, {
     platform: 'win32',
@@ -109,7 +109,7 @@ test('Windows ARM64 launcher prefers an existing native executable', async (t) =
   assert.deepEqual(result.stdout.trim().split('\n'), ['arm64-binary-ran', ...args]);
 });
 
-test('Windows ARM64 launcher runs when only a source-built native executable exists', async (t) => {
+test('Windows ARM64 launcher runs when only the native executable exists', async (t) => {
   const args = ['snapshot'];
   const result = await runLauncher(t, {
     platform: 'win32',
@@ -153,24 +153,42 @@ test('Linux launcher runs the binary from the platform package', async (t) => {
   assert.deepEqual(result.stdout.trim().split('\n'), ['platform-package-ran', ...args]);
 });
 
-test('Windows launcher runs the binary from the platform package', async (t) => {
+test('Windows x64 launcher runs the binary from the platform package', async (t) => {
   const args = ['open', 'https://example.com'];
   const result = await runLauncher(t, {
     platform: 'win32',
-    arch: 'arm64',
-    platformPackage: { name: '@agent-browser/cli-win32-x64-msvc', file: 'agent-browser.exe', marker: 'win32-package-ran' },
+    arch: 'x64',
+    platformPackage: { name: '@agent-browser/cli-win32-x64-msvc', file: 'agent-browser.exe', marker: 'win32-x64-package-ran' },
     args,
   });
 
   assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual(result.stdout.trim().split('\n'), ['win32-package-ran', ...args]);
+  assert.deepEqual(result.stdout.trim().split('\n'), ['win32-x64-package-ran', ...args]);
+});
+
+test('Windows ARM64 launcher runs the binary from the platform package', async (t) => {
+  const args = ['open', 'https://example.com'];
+  const result = await runLauncher(t, {
+    platform: 'win32',
+    arch: 'arm64',
+    platformPackage: { name: '@agent-browser/cli-win32-arm64-msvc', file: 'agent-browser.exe', marker: 'win32-arm64-package-ran' },
+    args,
+  });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(result.stdout.trim().split('\n'), ['win32-arm64-package-ran', ...args]);
 });
 
 test('launcher reports a missing platform package', async (t) => {
-  const result = await runLauncher(t, { platform: 'darwin', arch: 'arm64', args: ['--version'] });
+  const darwin = await runLauncher(t, { platform: 'darwin', arch: 'arm64', args: ['--version'] });
 
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /@agent-browser\/cli-darwin-arm64/);
+  assert.equal(darwin.status, 1);
+  assert.match(darwin.stderr, /@agent-browser\/cli-darwin-arm64/);
+
+  const winArm64 = await runLauncher(t, { platform: 'win32', arch: 'arm64', args: ['--version'] });
+
+  assert.equal(winArm64.status, 1);
+  assert.match(winArm64.stderr, /@agent-browser\/cli-win32-arm64-msvc/);
 });
 
 // The remaining tests run the launcher on the real host, the way a package

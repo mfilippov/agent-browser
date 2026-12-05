@@ -126,6 +126,12 @@ jobs:
             build_target: x86_64-pc-windows-gnu
             binary: agent-browser-win32-x64.exe
             use_zigbuild: false
+          - name: Windows ARM64
+            os: windows-11-arm
+            rust_target: aarch64-pc-windows-msvc
+            build_target: aarch64-pc-windows-msvc
+            binary: agent-browser-win32-arm64.exe
+            use_zigbuild: false
           - name: macOS x64
             os: macos-latest
             rust_target: x86_64-apple-darwin
@@ -204,6 +210,7 @@ jobs:
         run: cargo build --release --manifest-path cli/Cargo.toml --target ${{ matrix.rust_target }}
 
       - name: Copy binary
+        shell: bash
         run: |
           mkdir -p artifacts
           if [[ "${{ matrix.rust_target }}" == *"windows"* ]]; then
@@ -372,8 +379,8 @@ jobs:
       - name: Verify binaries exist
         run: |
           BINARY_COUNT=$(ls bin/agent-browser-* 2>/dev/null | wc -l)
-          if [ "$BINARY_COUNT" -lt 7 ]; then
-            echo "Error: Expected 7 binaries, found $BINARY_COUNT"
+          if [ "$BINARY_COUNT" -lt 8 ]; then
+            echo "Error: Expected 8 binaries, found $BINARY_COUNT"
             ls -la bin/
             exit 1
           fi

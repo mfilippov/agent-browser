@@ -26,6 +26,7 @@ const NATIVE_PACKAGES = [
   ['agent-browser-linux-arm64', 'cli-linux-arm64-gnu', 'agent-browser'],
   ['agent-browser-linux-musl-x64', 'cli-linux-x64-musl', 'agent-browser'],
   ['agent-browser-linux-musl-arm64', 'cli-linux-arm64-musl', 'agent-browser'],
+  ['agent-browser-win32-arm64.exe', 'cli-win32-arm64-msvc', 'agent-browser.exe'],
   ['agent-browser-win32-x64.exe', 'cli-win32-x64-msvc', 'agent-browser.exe'],
 ];
 

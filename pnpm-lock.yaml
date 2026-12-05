@@ -30,6 +30,9 @@ importers:
       '@agent-browser/cli-linux-x64-musl':
         specifier: workspace:*
         version: link:packages/@agent-browser/cli-linux-x64-musl
+      '@agent-browser/cli-win32-arm64-msvc':
+        specifier: workspace:*
+        version: link:packages/@agent-browser/cli-win32-arm64-msvc
       '@agent-browser/cli-win32-x64-msvc':
         specifier: workspace:*
         version: link:packages/@agent-browser/cli-win32-x64-msvc
@@ -175,6 +178,8 @@ importers:
   packages/@agent-browser/cli-linux-x64-gnu: {}
 
   packages/@agent-browser/cli-linux-x64-musl: {}
+
+  packages/@agent-browser/cli-win32-arm64-msvc: {}
 
   packages/@agent-browser/cli-win32-x64-msvc: {}
 

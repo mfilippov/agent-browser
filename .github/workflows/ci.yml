@@ -214,6 +214,8 @@ jobs:
             target: x86_64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
 
     steps:
       - name: Checkout repository
@@ -369,6 +371,10 @@ jobs:
             target: x86_64-pc-windows-msvc
             package: cli-win32-x64-msvc
             binary: agent-browser-win32-x64.exe
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            package: cli-win32-arm64-msvc
+            binary: agent-browser-win32-arm64.exe
 
     steps:
       - name: Checkout repository
@@ -451,7 +457,7 @@ jobs:
           echo "Shim path: $shimPath"
           echo "Shim content:"
           echo $content
-          if ($content -notmatch "agent-browser-win32-x64\.exe") {
+          if ($content -notmatch [regex]::Escape("${{ matrix.binary }}")) {
             echo "ERROR: Shim should point to native .exe, not JS wrapper"
             exit 1
           }
@@ -496,7 +502,7 @@ jobs:
           $content = Get-Content $shimPath -Raw
           echo "Shim content:"
           echo $content
-          if ($content -notmatch "agent-browser-win32-x64\.exe") {
+          if ($content -notmatch [regex]::Escape("${{ matrix.binary }}")) {
             echo "ERROR: Shim should point to native .exe, not JS wrapper"
             exit 1
           }

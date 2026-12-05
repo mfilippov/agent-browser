@@ -59,6 +59,7 @@
     "@agent-browser/cli-linux-arm64-gnu": "workspace:*",
     "@agent-browser/cli-linux-x64-musl": "workspace:*",
     "@agent-browser/cli-linux-arm64-musl": "workspace:*",
+    "@agent-browser/cli-win32-arm64-msvc": "workspace:*",
     "@agent-browser/cli-win32-x64-msvc": "workspace:*"
   },
   "devDependencies": {}

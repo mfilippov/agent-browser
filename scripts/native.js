@@ -64,12 +64,12 @@ export function nativeTarget(os = platform(), cpuArch = arch(), libc = os === 'l
       };
     }
     case 'win32':
-      // Prefer a source-built native ARM64 executable when present. Otherwise,
-      // use the published x64 binary through Windows' built-in emulation.
       return {
-        packageName: '@agent-browser/cli-win32-x64-msvc',
+        packageName: `@agent-browser/cli-win32-${archKey}-msvc`,
         file: 'agent-browser.exe',
-        binaryName: 'agent-browser-win32-x64.exe',
+        binaryName: `agent-browser-win32-${archKey}.exe`,
+        // Keep the x64 executable as a fallback on ARM64 in case a local
+        // install still holds it in bin/.
         candidates:
           archKey === 'arm64'
             ? ['agent-browser-win32-arm64.exe', 'agent-browser-win32-x64.exe']
